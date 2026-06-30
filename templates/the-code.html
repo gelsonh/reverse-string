@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reverse String | The Code</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/static/images/favicon/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/images/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/static/images/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/static/images/favicon/site.webmanifest">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg main-nav">
+            <div class="container page-container">
+                <a class="navbar-brand brand-logo" href="/" aria-label="Gelson Hernandez home">
+                    <img src="/static/images/new-logo.png" width="42" height="42" alt="Gelson logo">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                    aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainMenu">
+                    <ul class="navbar-nav ms-auto nav-links">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/the-app">The App</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="/the-code">The Code</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="https://github.com/gelsonh/reverse-string">The Repo</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="code-page">
+        <section class="container page-container">
+            <h1 class="code-title">The Code</h1>
+            <hr class="section-rule">
+
+            <div class="code-layout">
+                <section class="code-card" aria-label="Reverse String code sample">
+                    <pre
+                        class="code-block"><code><span class="code-line"><span class="line-number">1</span><span><span class="code-comment"># Import the reverse string logic into the Flask route</span></span></span>
+<span class="code-line"><span class="line-number">2</span><span><span class="code-keyword">from</span> flask <span class="code-keyword">import</span> Flask, render_template, request</span></span>
+<span class="code-line"><span class="line-number">3</span><span><span class="code-keyword">from</span> services.reverse_string <span class="code-keyword">import</span> reverse_string</span></span>
+<span class="code-line"><span class="line-number">4</span><span></span></span>
+<span class="code-line"><span class="line-number">5</span><span>app = Flask(__name__)</span></span>
+<span class="code-line"><span class="line-number">6</span><span></span></span>
+<span class="code-line"><span class="line-number">7</span><span><span class="code-fn">@app.route</span>(<span class="code-string">"/the-app"</span>, methods=[<span class="code-string">"GET"</span>, <span class="code-string">"POST"</span>])</span></span>
+<span class="code-line"><span class="line-number">8</span><span><span class="code-keyword">def</span> <span class="code-fn">the_app</span>():</span></span>
+<span class="code-line"><span class="line-number">9</span><span class="indent-1">reversed_word = <span class="code-string">""</span></span></span>
+<span class="code-line"><span class="line-number">10</span><span></span></span>
+<span class="code-line"><span class="line-number">11</span><span class="indent-1"><span class="code-keyword">if</span> request.method == <span class="code-string">"POST"</span>:</span></span>
+<span class="code-line"><span class="line-number">12</span><span class="indent-2">word = str(request.form[<span class="code-string">"word"</span>])</span></span>
+<span class="code-line"><span class="line-number">13</span><span class="indent-2">reversed_word = reverse_string(word)</span></span>
+<span class="code-line"><span class="line-number">14</span><span></span></span>
+<span class="code-line"><span class="line-number">15</span><span class="indent-1"><span class="code-keyword">return</span> render_template(</span></span>
+<span class="code-line"><span class="line-number">16</span><span class="indent-2"><span class="code-string">"the-app.html"</span>, reversed_word=reversed_word</span></span>
+<span class="code-line"><span class="line-number">17</span><span class="indent-1">)</span></span>
+<span class="code-line"><span class="line-number">18</span><span></span></span>
+<span class="code-line"><span class="line-number">19</span><span></span></span>
+<span class="code-line"><span class="line-number">20</span><span><span class="code-comment"># Build a new string by placing each letter at the beginning</span></span></span>
+<span class="code-line"><span class="line-number">21</span><span><span class="code-keyword">def</span> <span class="code-fn">reverse_string</span>(word):</span></span>
+<span class="code-line"><span class="line-number">22</span><span class="indent-1">reversed_word = <span class="code-string">""</span></span></span>
+<span class="code-line"><span class="line-number">23</span><span></span></span>
+<span class="code-line"><span class="line-number">24</span><span class="indent-1"><span class="code-keyword">for</span> letter <span class="code-keyword">in</span> word:</span></span>
+<span class="code-line"><span class="line-number">25</span><span class="indent-2">reversed_word = letter + reversed_word</span></span>
+<span class="code-line"><span class="line-number">26</span><span></span></span>
+<span class="code-line"><span class="line-number">27</span><span class="indent-1"><span class="code-keyword">return</span> reversed_word</span></span></code></pre>
+                </section>
+
+                <aside class="description-panel" aria-labelledby="description-title">
+                    <h2 id="description-title">Description</h2>
+                    <hr>
+                    <p>
+                        The app receives a string from the form through a <code>POST</code> request. Flask reads the
+                        value from the <code>word</code> field and passes it to <code>reverse_string</code>.
+                    </p>
+                    <p>
+                        The function starts with an empty string and loops through every character in the original
+                        text. Each character is placed before the result built so far.
+                    </p>
+                    <p>
+                        For example, the letters in <code>hello</code> are accumulated as <code>h</code>,
+                        <code>eh</code>, <code>leh</code>, <code>lleh</code>, and finally <code>olleh</code>.
+                    </p>
+                    <p>
+                        The completed value is returned to the template as <code>reversed_word</code> and displayed in
+                        the result panel.
+                    </p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container page-container">
+            <div class="footer-content">
+                <div>&copy; 2026 Gelson Hernandez</div>
+                <div>
+                    <img src="/static/images/logo-face.png" width="54" height="54" alt="Gelson logo">
+                </div>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/gelson-hernandez/" aria-label="LinkedIn"><i
+                            class="bi bi-linkedin"></i></a>
+                    <a href="https://github.com/gelsonh" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                    <a href="mailto:gelsonhz@outlook.com" aria-label="Email"><i class="bi bi-envelope-at-fill"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
