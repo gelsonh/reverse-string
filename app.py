@@ -30,9 +30,9 @@ def the_code():
     return render_template("the-code.html")
 
 
-# @app.route("/the-repo")
-# def the_repo():
-#     return render_template("url de github")
+@app.route("/the-repo")
+def the_repo():
+    return render_template("https://github.com/gelsonh/reverse-string")
 
 
 if __name__ == "__main__":
